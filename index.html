@@ -1,1 +1,338 @@
-welcome to my website
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apex Motors | Luxury & Performance Vehicles</title>
+    <style>
+        /* Reset & Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #0f1115;
+            color: #ffffff;
+            line-height: 1.6;
+        }
+
+        /* Navigation */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 5%;
+            background: rgba(15, 17, 21, 0.95);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid #222630;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+            color: #e63946;
+        }
+
+        .logo span {
+            color: #ffffff;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: #cccccc;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #e63946;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 80vh;
+            background: linear-gradient(to right, rgba(15, 17, 21, 0.9), rgba(15, 17, 21, 0.3)),
+                        url('https://unsplash.com') center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            padding: 0 5%;
+        }
+
+        .hero-content {
+            max-width: 600px;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            line-height: 1.1;
+            margin-bottom: 1rem;
+        }
+
+        .hero-content p {
+            font-size: 1.1rem;
+            color: #b0b5c0;
+            margin-bottom: 2rem;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.8rem 2rem;
+            background-color: #e63946;
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 600;
+            border-radius: 4px;
+            transition: background 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background-color: #c12734;
+        }
+
+        /* Inventory Section */
+        .inventory {
+            padding: 5rem 5%;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2.5rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.2rem;
+        }
+
+        .filter-buttons {
+            display: flex;
+            gap: 0.8rem;
+        }
+
+        .filter-btn {
+            padding: 0.5rem 1.2rem;
+            background: #1a1d24;
+            color: #ffffff;
+            border: 1px solid #2c313d;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .filter-btn.active, .filter-btn:hover {
+            background: #e63946;
+            border-color: #e63946;
+        }
+
+        /* Car Grid */
+        .car-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .car-card {
+            background: #161920;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid #222630;
+            transition: transform 0.3s;
+        }
+
+        .car-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .car-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .car-info {
+            padding: 1.5rem;
+        }
+
+        .car-category {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            color: #e63946;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .car-info h3 {
+            font-size: 1.4rem;
+            margin: 0.3rem 0 1rem;
+        }
+
+        .car-specs {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.8rem 0;
+            border-top: 1px solid #222630;
+            border-bottom: 1px solid #222630;
+            font-size: 0.9rem;
+            color: #9ca3af;
+            margin-bottom: 1.2rem;
+        }
+
+        .car-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .price {
+            font-size: 1.3rem;
+            font-weight: 700;
+        }
+
+        /* Contact / Test Drive Banner */
+        .cta-banner {
+            background: #161920;
+            padding: 4rem 5%;
+            text-align: center;
+            border-top: 1px solid #222630;
+        }
+
+        .cta-banner h2 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .cta-banner p {
+            color: #9ca3af;
+            margin-bottom: 2rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            background: #0a0b0e;
+            color: #6b7280;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+            nav ul {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">APEX<span>MOTORS</span></div>
+        <nav>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#inventory">Inventory</a></li>
+                <li><a href="#test-drive">Test Drive</a></li>
+            </ul>
+        </nav>
+        <a href="#test-drive" class="btn">Book Now</a>
+    </header>
+
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Engineered for Pure Adrenaline.</h1>
+            <p>Discover our curated collection of high-performance sports cars, luxury sedans, and next-generation electric vehicles.</p>
+            <a href="#inventory" class="btn">Explore Models</a>
+        </div>
+    </section>
+
+    <section id="inventory" class="inventory">
+        <div class="section-header">
+            <h2>Featured Fleet</h2>
+            <div class="filter-buttons">
+                <button class="filter-btn active" onclick="filterCars('all', this)">All</button>
+                <button class="filter-btn" onclick="filterCars('sports', this)">Sports</button>
+                <button class="filter-btn" onclick="filterCars('electric', this)">Electric</button>
+                <button class="filter-btn" onclick="filterCars('suv', this)">SUV</button>
+            </div>
+        </div>
+
+        <div class="car-grid" id="carGrid">
+            <!-- Car 1 -->
+            <div class="car-card" data-category="sports">
+                <img src="https://unsplash.com" alt="Porsche 911 GT3">
+                <div class="car-info">
+                    <span class="car-category">Sports</span>
+                    <h3>Apex GT-R Coupe</h3>
+                    <div class="car-specs">
+                        <span>502 HP</span>
+                        <span>0-60: 3.2s</span>
+                        <span>Automatic</span>
+                    </div>
+                    <div class="car-footer">
+                        <span class="price">$169,700</span>
+                        <button class="btn" onclick="alert('Inquiry sent for Apex GT-R Coupe!')">Details</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Car 2 -->
+            <div class="car-card" data-category="electric">
+                <img src="https://unsplash.com" alt="Electric Sedan">
+                <div class="car-info">
+                    <span class="car-category">Electric</span>
+                    <h3>Volt S Plaid</h3>
+                    <div class="car-specs">
+                        <span>1,020 HP</span>
+                        <span>390 mi Range</span>
+                        <span>AWD</span>
+                    </div>
+                    <div class="car-footer">
+                        <span class="price">$89,990</span>
+                        <button class="btn" onclick="alert('Inquiry sent for Volt S Plaid!')">Details</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Car 3 -->
+            <div class="car-card" data-category="suv">
+                <img src="https://unsplash.com" alt="Luxury SUV">
+                <div class="car-info">
+                    <span class="car-category">SUV</span>
+                    <h3>Titan V8 Autobiography</h3>
+                    <div class="car-specs">
+                        <span>523 HP</span>
+                        <span>7 Seats</span>
+                        <span>4WD</span>
+                    </div>
+                    <div class="car-footer">
+                        <span class="price">$142,000</span>
+                        <button class="btn" onclick="alert('Inquiry sent for Titan V8!')">Details</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="test-drive" class="cta-banner">
+        <h2>Ready to Get Behind the Wheel?</h2>
